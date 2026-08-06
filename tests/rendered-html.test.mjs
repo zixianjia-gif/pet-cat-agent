@@ -13,12 +13,12 @@ async function render() {
   );
 }
 
-test("server-renders the PET Cat Agent workspace", async () => {
+test("server-renders the PET_cat_sinopec workspace", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /PET·Cat Agent/);
+  assert.match(html, /PET_cat_sinopec/);
   assert.match(html, /让下一组实验/);
   assert.match(html, /演示数据/);
   assert.doesNotMatch(html, /Your site is taking shape/);
